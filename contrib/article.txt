@@ -1,0 +1,135 @@
+{{{Ce que fait le plugin}}}
+
+Le Document d'Information Communal sur les Risques Majeurs (DICRIM) recense les risques naturels et technologiques d'une commune, les mesures prises et les consignes de sécurité à suivre. Il est prévu par l'article R. 125-11 du Code de l'environnement.
+
+Le plugin ajoute à SPIP deux objets éditoriaux :
+
+-* les {{contenus}} : les pages fixes du document (sommaire, édito du maire, « Qu'est-ce qu'un DICRIM ? », « Qu'est-ce qu'un risque majeur ? ») ;
+-* les {{risques}} : une fiche par risque, avec son identification, ses conséquences, les mesures prises, l'alerte et les consignes de sécurité.
+
+À partir de ces fiches, il fournit les pages publiques du document, une version imprimable ou PDF, et un encart à placer dans vos squelettes.
+
+<imgCAPTURE1|center>
+
+{{{Installation}}}
+
+Le plugin fonctionne avec SPIP 3.2 à 4.4. Il a aussi été essayé avec une version de développement de SPIP 5. Il ne dépend que de Porte Plume, livré avec SPIP.
+
+-# Téléchargez [l'archive du dépôt->https://github.com/PoongalOO/dicrim/archive/refs/heads/main.zip] et décompressez-la.
+-# Copiez le dossier `v0.3.1` dans le dossier `plugins/` de votre site, et renommez-le `dicrim`.
+-# Activez le plugin dans {{« Configuration > Gestion des plugins »}}.
+
+L'installation crée deux tables, `spip_dicrim_contenus` et `spip_dicrim_risques`, et quatre contenus par défaut.
+
+{{Attention}} : ces quatre contenus sont publiés immédiatement, avec un texte d'exemple. Personnalisez-les avant d'annoncer la page.
+
+Pour proposer le document en PDF, installez aussi le plugin [SpiPDF->https://contrib.spip.net/3719] et la librairie PDF qu'il demande. Sans lui, le lien de téléchargement ouvre une version imprimable.
+
+{{{Configuration}}}
+
+Le plugin n'a pas de page de configuration. Les droits sont les suivants :
+
+|{{Profil}}|{{Droits}}|
+|Administrateurs et administratrices|Créer, modifier et publier toutes les fiches|
+|Rédacteurs, rédactrices et admins restreints|Créer des fiches, puis modifier et proposer les leurs tant qu'elles ne sont pas publiées|
+
+Les images sont limitées à 1 Mo. Pour changer cette limite, définissez sa valeur en octets dans `config/mes_options.php` :
+
+<cadre>
+define('_DICRIM_IMAGE_POIDS_MAX', 2 * 1024 * 1024); // 2 Mo
+</cadre>
+
+{{{Rédiger le document}}}
+
+Tout se passe dans {{« Édition > DICRIM »}}. La page liste les contenus et les risques, et donne accès au document public.
+
+<imgCAPTURE2|center>
+
+-# Modifiez les contenus par défaut pour les adapter à votre commune.
+-# Créez une fiche par risque avec le bouton {{« Nouveau risque »}}. Choisissez son type : naturel, technologique, transport ou sanitaire.
+-# Remplissez les rubriques de la fiche. Seul le titre est obligatoire, et une rubrique vide n'apparaît pas dans le document. Les textes se mettent en forme avec la barre d'outils habituelle de SPIP.
+-# Ajoutez au besoin un logo et une vignette, au format JPG, PNG ou GIF.
+-# Publiez la fiche depuis sa page, ou avec la puce de statut de la liste.
+
+<imgCAPTURE3|center>
+
+Le champ {{« Ordre »}} fixe la place de chaque fiche. Le document présente d'abord les contenus, puis les risques.
+
+{{{Afficher le document}}}
+
+Le plugin fournit ces pages publiques :
+
+|{{Adresse}}|{{Page}}|
+|`spip.php?page=dicrim`|Le document complet, sur une seule page|
+|`spip.php?page=dicrim-liste`|La liste des contenus et des risques, avec un filtre par type|
+|`spip.php?page=dicrim-risque&id_dicrim_risque=1`|Un risque|
+|`spip.php?page=dicrim-contenu&id_dicrim_contenu=1`|Un contenu|
+|`spip.php?page=dicrim-pdf`|La version imprimable|
+
+Les pages d'un risque et d'un contenu proposent des liens vers la page précédente et la page suivante.
+
+<imgCAPTURE4|center>
+
+{{{Intégrer le DICRIM à vos squelettes}}}
+
+{{Afficher l'encart.}} Il indique le nombre de risques et de pages, les trois premiers risques et les liens vers le document :
+
+<cadre>
+<INCLURE{fond=inclure/widget-dicrim}>
+</cadre>
+
+Pour une colonne étroite, utilisez la version compacte :
+
+<cadre>
+<INCLURE{fond=inclure/widget-dicrim}{classe=compact}>
+</cadre>
+
+<imgCAPTURE5|center>
+
+{{Écrire vos propres boucles.}} Les boucles `DICRIM_RISQUES` et `DICRIM_CONTENUS` donnent accès à tous les champs. Par exemple, pour lister les risques avec un lien vers leur fiche :
+
+<cadre>
+<B_risques>
+<ul>
+<BOUCLE_risques(DICRIM_RISQUES){statut=publie}{par ordre}>
+	<li>
+		<a href="[(#URL_PAGE{dicrim-risque}|parametre_url{id_dicrim_risque,#ID_DICRIM_RISQUE})]">#TITRE</a>
+		[((#TYPE_RISQUE|dicrim_libelle_type_risque))]
+	</li>
+</BOUCLE_risques>
+</ul>
+</B_risques>
+</cadre>
+
+Les champs d'un risque sont `#TITRE`, `#DESCRIPTIF`, `#TYPE_RISQUE`, `#IDENTIFICATION`, `#CONSEQUENCES`, `#MESURES_PRISES`, `#ALERTE`, `#CONSIGNES_SECURITE` et `#ORDRE`. Ceux d'un contenu sont `#TITRE`, `#TYPE_CONTENU`, `#CONTENU` et `#ORDRE`.
+
+{{Adapter les pages à votre charte.}} Les pages du plugin ont leur propre en-tête et leur propre pied de page. Pour les remplacer par les vôtres, créez dans votre dossier `squelettes/inclure/` les fichiers `dicrim-header.html` et `dicrim-footer.html`. Vous pouvez surcharger de la même façon `dicrim.html` et les autres pages, à placer dans `squelettes/`.
+
+{{{Fonctionnement}}}
+
+-* {{Images}} : elles sont rangées dans `IMG/dicrim/` et ne sont pas ajoutées à la médiathèque.
+-* {{Désinstallation}} : la désinstallation supprime les deux tables et les images. La simple désactivation conserve tout.
+-* {{SPIP 3.2 et 4.1 avec MariaDB 11.8}} : ces versions de SPIP ne s'installent pas dans une base créée en `utf8mb4` avec les réglages par défaut. Utilisez une base en `utf8`.
+-* {{SPIP 5}} : une fiche introuvable affiche bien un message, mais avec un code HTTP 200 au lieu de 404.
+
+{{{Mettre à jour le plugin}}}
+
+Les versions 0.1.0 et 0.2.0 rangeaient les images dans le dossier du plugin. Depuis la version 0.3.0, elles sont dans `IMG/dicrim/`, et la mise à jour les y copie.
+
+-# Sauvegardez le dossier `img/dicrim/` du plugin.
+-# Remplacez les fichiers du plugin, puis remettez cette sauvegarde au même endroit, dans `plugins/dicrim/img/dicrim/`.
+-# Rechargez PHP ou attendez quelques secondes, pour que le serveur n'exécute plus l'ancien code.
+-# Ouvrez {{« Configuration > Gestion des plugins »}} : SPIP lance la mise à jour.
+-# Videz le cache dans {{« Maintenance > Vider le cache »}}.
+
+Si des images manquent ensuite, copiez votre sauvegarde dans `IMG/dicrim/`.
+
+Depuis la version 0.3.0, remplacez les fichiers du plugin, puis videz le cache.
+
+{{{Références et liens}}}
+
+-* [Code source et suivi des problèmes->https://github.com/PoongalOO/dicrim]
+-* [Journal des modifications->https://github.com/PoongalOO/dicrim/blob/main/v0.3.1/CHANGELOG.md]
+-* [SpiPDF->https://contrib.spip.net/3719], pour la version PDF
+
+Le plugin est distribué sous licence GNU/GPL v3.
