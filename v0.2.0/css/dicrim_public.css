@@ -1,0 +1,285 @@
+/**
+ * CSS publics pour les squelettes DICRIM
+ */
+
+/* === Page contenu individuel === */
+.dicrim-contenu-detail {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 20px;
+}
+
+.contenu-header {
+	text-align: center;
+	padding: 30px;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: white;
+	border-radius: 12px;
+	margin-bottom: 30px;
+}
+
+.contenu-header h1 {
+	margin: 0 0 15px 0;
+}
+
+.contenu-type {
+	margin: 0;
+	opacity: 0.9;
+}
+
+.contenu-navigation {
+	margin-bottom: 30px;
+}
+
+.contenu-navigation a {
+	display: inline-block;
+	background: #74b9ff;
+	color: white;
+	padding: 12px 24px;
+	text-decoration: none;
+	border-radius: 6px;
+}
+
+.contenu-corps {
+	background: white;
+	padding: 30px;
+	border-radius: 8px;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.contenu-corps .vignette-dicrim-contenu {
+	float: right;
+	margin: 0 0 15px 15px;
+}
+
+.contenu-sidebar {
+	margin-top: 30px;
+}
+
+/* === Cartes de la barre latérale === */
+.dicrim-sidebar-card {
+	background: white;
+	padding: 20px;
+	border-radius: 8px;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.dicrim-sidebar-card + .dicrim-sidebar-card {
+	margin-top: 20px;
+}
+
+.dicrim-sidebar-card h3 {
+	margin-bottom: 15px;
+	color: #2d3436;
+}
+
+.dicrim-sidebar-card ul {
+	list-style: none;
+	padding: 0;
+}
+
+.dicrim-sidebar-nav li {
+	margin-bottom: 10px;
+}
+
+.dicrim-sidebar-autres li {
+	margin-bottom: 8px;
+}
+
+.dicrim-sidebar-autres a {
+	color: #0984e3;
+	padding: 5px 0;
+	display: block;
+	border-bottom: 1px solid #eee;
+}
+
+/* === En-tête du site === */
+.site-header {
+	background: #2d3436;
+	color: white;
+	padding: 1rem 0;
+}
+
+.site-header-inner {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 20px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.site-header h1 {
+	margin: 0;
+	font-size: 1.5rem;
+}
+
+.site-header h1 a {
+	color: white;
+	text-decoration: none;
+}
+
+.site-header nav a {
+	color: white;
+	margin-right: 20px;
+}
+
+.site-header nav a:last-child {
+	margin-right: 0;
+}
+
+/* === Pied de page du site === */
+.site-footer {
+	background: #f8f9fa;
+	border-top: 1px solid #dee2e6;
+	padding: 2rem 0;
+	margin-top: 3rem;
+}
+
+.site-footer-inner {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 20px;
+	text-align: center;
+}
+
+.site-footer p {
+	margin: 0;
+	color: #6c757d;
+}
+
+.site-footer p + p {
+	margin-top: 10px;
+	font-size: 0.9em;
+}
+
+.urgence-numero {
+	color: #dc3545;
+}
+
+/* === Page d'erreur (contenu non trouvé) === */
+.dicrim-not-found {
+	max-width: 800px;
+	margin: 50px auto;
+	padding: 20px;
+	text-align: center;
+}
+
+.dicrim-not-found a {
+	display: inline-block;
+	background: #74b9ff;
+	color: white;
+	padding: 12px 24px;
+	text-decoration: none;
+	border-radius: 6px;
+}
+
+/* === Navigation clavier (:focus) === */
+.contenu-navigation a:focus,
+.dicrim-not-found a:focus {
+	outline: 3px solid #0984e3;
+	outline-offset: 3px;
+}
+
+.site-header h1 a:focus,
+.site-header nav a:focus {
+	outline: 3px solid #fff;
+	outline-offset: 3px;
+}
+
+.site-footer a:focus {
+	outline: 3px solid #0984e3;
+	outline-offset: 3px;
+}
+
+.dicrim-sidebar-autres a:focus {
+	outline: 3px solid #0984e3;
+	outline-offset: 2px;
+}
+
+/* === Adaptation mobile === */
+@media (max-width: 768px) {
+	.dicrim-contenu-detail {
+		padding: 12px;
+	}
+
+	.contenu-header {
+		padding: 20px 15px;
+		border-radius: 8px;
+	}
+
+	.contenu-corps {
+		padding: 15px;
+	}
+
+	.contenu-corps .vignette-dicrim-contenu {
+		float: none;
+		margin: 0 0 15px 0;
+		max-width: 100%;
+	}
+
+	.site-header-inner {
+		flex-direction: column;
+		gap: 10px;
+		text-align: center;
+		padding: 10px 15px;
+	}
+
+	.site-header nav a {
+		margin-right: 12px;
+	}
+
+	.contenu-navigation a,
+	.dicrim-not-found a {
+		padding: 10px 16px;
+		width: 100%;
+		box-sizing: border-box;
+		text-align: center;
+	}
+
+	.dicrim-not-found {
+		margin: 30px auto;
+		padding: 15px;
+	}
+}
+
+/* === Impression === */
+@media print {
+	.site-header,
+	.site-footer,
+	.contenu-navigation,
+	.contenu-sidebar {
+		display: none;
+	}
+
+	.dicrim-contenu-detail {
+		max-width: 100%;
+		padding: 0;
+	}
+
+	.contenu-header {
+		background: none;
+		color: #000;
+		border: 1px solid #000;
+		border-radius: 0;
+		margin-bottom: 15px;
+	}
+
+	.contenu-corps {
+		background: none;
+		padding: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	a {
+		color: #000;
+		text-decoration: underline;
+	}
+
+	a[href]::after {
+		content: ' (' attr(href) ')';
+		font-size: 0.8em;
+		color: #555;
+	}
+}
