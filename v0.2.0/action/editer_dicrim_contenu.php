@@ -16,7 +16,7 @@ function action_editer_dicrim_contenu_dist($arg=null) {
 
 	if (!autoriser('modifier', 'dicrim_contenu', $id_dicrim_contenu)) {
 		include_spip('inc/minipres');
-		minipres();
+		echo minipres();
 		exit;
 	}
 

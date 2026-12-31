@@ -189,7 +189,7 @@ function formulaires_editer_dicrim_risque_traiter_dist($id_dicrim_risque='nouvea
 		// Création
 		$champs['date'] = date('Y-m-d H:i:s');
 		$champs['statut'] = 'prepa';
-		$dicrim_id_auteur = intval(spip_session('id_auteur'));
+		$dicrim_id_auteur = intval(session_get('id_auteur'));
 		if ($dicrim_id_auteur) {
 			$champs['id_auteur'] = $dicrim_id_auteur;
 		}
