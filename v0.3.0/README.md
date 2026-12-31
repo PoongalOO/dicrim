@@ -48,6 +48,8 @@ Jusqu'à la 0.2.0, les logos et vignettes étaient enregistrés dans le dossier 
 
 **Sauvegardez le dossier `img/dicrim/` du plugin avant de remplacer les fichiers.** Pour que la copie automatique fonctionne, ce dossier doit encore exister lors de la mise à jour, soit dans le nouveau dossier du plugin, soit dans l'ancien resté à côté. Sinon, recopiez son contenu dans `IMG/dicrim/`.
 
+**Après avoir remplacé les fichiers, rechargez PHP ou attendez quelques secondes avant d'ouvrir la page des plugins.** Sinon, l'opcache de PHP peut encore exécuter l'ancien code : SPIP considère alors la mise à jour comme faite, mais les images ne sont pas copiées. Si l'hébergeur a désactivé `opcache.validate_timestamps`, attendre ne suffit pas : il faut recharger PHP.
+
 Les autres changements à connaître sont dans `CHANGELOG.md`.
 
 ### PDF
@@ -200,7 +202,8 @@ Tous les squelettes sont responsives et incluent des styles CSS intégrés. Ils 
 ## Compatibilité
 
 - SPIP 3.2 à 5
-- Testé avec SPIP 3.2.19, 4.1.20, 4.4.34 et une version de développement de SPIP 5, avec une base SQLite
+- Testé avec SPIP 3.2.19, 4.1.20, 4.4.34 et une version de développement de SPIP 5, avec SQLite et MariaDB 11.8
+- SPIP 3.2 et 4.1 ne s'installent pas sur une base MariaDB créée en `utf8mb4` avec les réglages par défaut : utiliser une base en `utf8`
 - Sous SPIP 5, la page « non trouvé » s'affiche bien mais répond avec un code HTTP 200 au lieu de 404
 - Compatible avec les plugins standards SPIP
 
