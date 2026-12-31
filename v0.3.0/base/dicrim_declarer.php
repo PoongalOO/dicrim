@@ -63,7 +63,9 @@ function dicrim_declarer_tables_objets_sql($tables) {
 		'texte_logo_objet' => 'dicrim:logo_risque',
 		'texte_langue_objet' => 'dicrim:langue_risque',
 		'editable' => 'oui',
-		'page' => 'dicrim_risque'
+		'page' => 'dicrim_risque',
+		'url_voir' => 'dicrim_risque_edit',
+		'url_edit' => 'dicrim_risque_edit'
 	);
 
 	// Table des contenus DICRIM (pages fixes)
@@ -118,7 +120,9 @@ function dicrim_declarer_tables_objets_sql($tables) {
 		'texte_logo_objet' => 'dicrim:logo_contenu',
 		'texte_langue_objet' => 'dicrim:langue_contenu',
 		'editable' => 'oui',
-		'page' => 'dicrim_contenu'
+		'page' => 'dicrim_contenu',
+		'url_voir' => 'dicrim_contenu_edit',
+		'url_edit' => 'dicrim_contenu_edit'
 	);
 
 	return $tables;
@@ -134,11 +138,3 @@ function dicrim_declarer_tables_interfaces($interfaces) {
 
 	return $interfaces;
 }
-
-function dicrim_declarer_tables_principales($tables_principales) {
-	$tables_principales['spip_dicrim_risques'] = array('id_dicrim_risque', 'titre');
-	$tables_principales['spip_dicrim_contenus'] = array('id_dicrim_contenu', 'titre');
-	
-	return $tables_principales;
-}
-?>

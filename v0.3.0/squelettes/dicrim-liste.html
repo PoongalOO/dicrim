@@ -8,88 +8,7 @@
 	<meta name="description" content="Accédez rapidement à l'information sur les risques majeurs de votre commune.">
 	[(#REM) Inclusion des CSS du site ]
 	[<link rel="stylesheet" href="(#CHEMIN{css/perso.css})" type="text/css" />]
-	<INCLURE{fond=inclure/head}>
-</head>
-<body>
-	[(#REM) En-tête du site ]
-	<INCLURE{fond=inclure/header}>
-
-<div class="dicrim-liste">
-	<header class="page-header">
-		<h1>DICRIM - Tous les contenus</h1>
-		<p>Accédez rapidement à l'information qui vous intéresse.</p>
-	</header>
-
-	<nav class="dicrim-filtres">
-		<h2>Filtrer par type</h2>
-		<ul class="filtres-type">
-			<li><a href="[(#SELF|parametre_url{type,''})]" class="[(#ENV{type}|?{'','actif'})]">Tous</a></li>
-			<li><a href="[(#SELF|parametre_url{type,contenu})]" class="[(#ENV{type}|=={contenu}|?{actif,''})]">Contenus</a></li>
-			<li><a href="[(#SELF|parametre_url{type,risque})]" class="[(#ENV{type}|=={risque}|?{actif,''})]">Risques</a></li>
-		</ul>
-	</nav>
-
-	<main class="dicrim-grille">
-		[(#ENV{type}|!={risque}|oui)
-		<B_contenus_liste>
-		<section class="contenus-section">
-			<h2>Pages d'information</h2>
-			<div class="grille-contenus">
-				<BOUCLE_contenus_liste(DICRIM_CONTENUS){statut=publie}{par ordre}>
-				<article class="carte-contenu">
-					<h3><a href="[(#URL_PAGE{dicrim_contenu}|parametre_url{id_dicrim_contenu,#ID_DICRIM_CONTENU})]">[(#TITRE)]</a></h3>
-					[<p class="type-contenu">(#TYPE_CONTENU|dicrim_libelle_type_contenu)</p>]
-					[<div class="extrait">(#CONTENU|couper{200}|propre)</div>]
-					<footer class="carte-meta">
-						<time>Mis à jour le [(#DATE_MODIF|affdate_jourcourt)]</time>
-					</footer>
-				</article>
-				</BOUCLE_contenus_liste>
-			</div>
-		</section>
-		</B_contenus_liste>
-		]
-
-		[(#ENV{type}|!={contenu}|oui)
-		<B_risques_liste>
-		<section class="risques-section">
-			<h2>Risques majeurs</h2>
-			<div class="grille-risques">
-				<BOUCLE_risques_liste(DICRIM_RISQUES){statut=publie}{par ordre}>
-				<article class="carte-risque carte-risque-[(#TYPE_RISQUE)]">
-					<header class="carte-header">
-						<h3><a href="[(#URL_PAGE{dicrim_risque}|parametre_url{id_dicrim_risque,#ID_DICRIM_RISQUE})]">[(#TITRE)]</a></h3>
-						[<span class="badge-type badge-[(#TYPE_RISQUE)]">(#TYPE_RISQUE|dicrim_libelle_type_risque)</span>]
-					</header>
-					[<div class="carte-descriptif">(#DESCRIPTIF|couper{150}|propre)</div>]
-					<footer class="carte-actions">
-						<a href="[(#URL_PAGE{dicrim_risque}|parametre_url{id_dicrim_risque,#ID_DICRIM_RISQUE})]" class="btn-detail">Voir les détails</a>
-					</footer>
-				</article>
-				</BOUCLE_risques_liste>
-			</div>
-		</section>
-		</B_risques_liste>
-		]
-	</main>
-
-	<aside class="dicrim-actions">
-		<div class="widget actions-rapides">
-			<h3>Actions rapides</h3>
-			<ul>
-				<li><a href="[(#URL_PAGE{dicrim})]" class="btn-action">Voir le DICRIM complet</a></li>
-				<li><a href="[(#URL_PAGE{dicrim-pdf})]" class="btn-action">Télécharger en PDF</a></li>
-			</ul>
-		</div>
-	</aside>
-</div>
-
-[(#REM) Pied de page ]
-<INCLURE{fond=inclure/footer}>
-
-</body>
-</html>
-
+	<INCLURE{fond=inclure/dicrim-head}>
 <style>
 .dicrim-liste {
 	max-width: 1200px;
@@ -294,3 +213,83 @@
 	}
 }
 </style>
+</head>
+<body>
+	[(#REM) En-tête du site ]
+	<INCLURE{fond=inclure/dicrim-header}>
+
+<div class="dicrim-liste">
+	<header class="page-header">
+		<h1>DICRIM - Tous les contenus</h1>
+		<p>Accédez rapidement à l'information qui vous intéresse.</p>
+	</header>
+
+	<nav class="dicrim-filtres">
+		<h2>Filtrer par type</h2>
+		<ul class="filtres-type">
+			<li><a href="[(#SELF|parametre_url{type,''})]" class="[(#ENV{type}|?{'','actif'})]">Tous</a></li>
+			<li><a href="[(#SELF|parametre_url{type,contenu})]" class="[(#ENV{type}|=={contenu}|?{actif,''})]">Contenus</a></li>
+			<li><a href="[(#SELF|parametre_url{type,risque})]" class="[(#ENV{type}|=={risque}|?{actif,''})]">Risques</a></li>
+		</ul>
+	</nav>
+
+	<main class="dicrim-grille">
+		[(#ENV{type}|!={risque}|oui)
+		<B_contenus_liste>
+		<section class="contenus-section">
+			<h2>Pages d'information</h2>
+			<div class="grille-contenus">
+				<BOUCLE_contenus_liste(DICRIM_CONTENUS){statut=publie}{par ordre}>
+				<article class="carte-contenu">
+					<h3><a href="[(#URL_PAGE{dicrim-contenu}|parametre_url{id_dicrim_contenu,#ID_DICRIM_CONTENU})]">[(#TITRE)]</a></h3>
+					[<p class="type-contenu">(#TYPE_CONTENU|dicrim_libelle_type_contenu)</p>]
+					[<div class="extrait">(#CONTENU|propre|textebrut|couper{200})</div>]
+					<footer class="carte-meta">
+						<time>Mis à jour le [(#DATE_MODIF|affdate_jourcourt)]</time>
+					</footer>
+				</article>
+				</BOUCLE_contenus_liste>
+			</div>
+		</section>
+		</B_contenus_liste>
+		]
+
+		[(#ENV{type}|!={contenu}|oui)
+		<B_risques_liste>
+		<section class="risques-section">
+			<h2>Risques majeurs</h2>
+			<div class="grille-risques">
+				<BOUCLE_risques_liste(DICRIM_RISQUES){statut=publie}{par ordre}>
+				<article class="carte-risque carte-risque-[(#TYPE_RISQUE)]">
+					<header class="carte-header">
+						<h3><a href="[(#URL_PAGE{dicrim-risque}|parametre_url{id_dicrim_risque,#ID_DICRIM_RISQUE})]">[(#TITRE)]</a></h3>
+						[<span class="badge-type badge-[(#TYPE_RISQUE)]">(#TYPE_RISQUE|dicrim_libelle_type_risque)</span>]
+					</header>
+					[<div class="carte-descriptif">(#DESCRIPTIF|textebrut|couper{150})</div>]
+					<footer class="carte-actions">
+						<a href="[(#URL_PAGE{dicrim-risque}|parametre_url{id_dicrim_risque,#ID_DICRIM_RISQUE})]" class="btn-detail">Voir les détails</a>
+					</footer>
+				</article>
+				</BOUCLE_risques_liste>
+			</div>
+		</section>
+		</B_risques_liste>
+		]
+	</main>
+
+	<aside class="dicrim-actions">
+		<div class="widget actions-rapides">
+			<h3>Actions rapides</h3>
+			<ul>
+				<li><a href="[(#URL_PAGE{dicrim})]" class="btn-action">Voir le DICRIM complet</a></li>
+				<li><a href="[(#VAL|dicrim_url_pdf|attribut_html)]" class="btn-action">[(#VAL|dicrim_libelle_pdf)]</a></li>
+			</ul>
+		</div>
+	</aside>
+</div>
+
+[(#REM) Pied de page ]
+<INCLURE{fond=inclure/dicrim-footer}>
+
+</body>
+</html>

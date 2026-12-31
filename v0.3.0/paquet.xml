@@ -1,12 +1,12 @@
 <paquet
 	prefix="dicrim"
 	categorie="edition"
-	version="0.2.0"
+	version="0.3.0"
 	etat="stable"
 	compatibilite="[3.2.0;5.*]"
 	logo="prive/themes/spip/images/dicrim-32.png"
 	documentation="https://webinfo-concept.org"
-	schema="1.0.0"
+	schema="1.1.0"
 >
 	<nom>DICRIM</nom>
 	<!-- Document d'Information Communal sur les RIsques Majeurs -->
@@ -16,18 +16,16 @@
 	<licence>GNU/GPL v3</licence>
 
 	<necessite nom="porte_plume" compatibilite="[1.0.0;]" />
+	<utilise nom="spipdf" compatibilite="[1.0.0;]" />
+
+	<!-- SPIP 3.2 n'ajoute pas squelettes/ tout seul -->
+	<chemin path="" />
+	<chemin path="squelettes" type="public" />
 
 	<pipeline nom="declarer_tables_objets_sql" inclure="base/dicrim_declarer.php" />
 	<pipeline nom="declarer_tables_interfaces" inclure="base/dicrim_declarer.php" />
-	<pipeline nom="declarer_tables_principales" inclure="base/dicrim_declarer.php" />
 	<pipeline nom="autoriser" inclure="inc/dicrim_autoriser.php" />
 	<pipeline nom="affiche_milieu" inclure="dicrim_pipelines.php" />
-	<pipeline nom="editer_contenu_objet" inclure="dicrim_pipelines.php" />
-	<pipeline nom="pre_edition" inclure="dicrim_pipelines.php" />
-	<pipeline nom="porte_plume_barre_pre_charger" inclure="dicrim_pipelines.php" />
-	<pipeline nom="porte_plume_lien_classe_vers_icone" inclure="dicrim_pipelines.php" />
-	<pipeline nom="header_prive" inclure="dicrim_pipelines.php" />
-	<pipeline nom="insert_head" inclure="dicrim_pipelines.php" />
 
 	<menu nom="dicrim_gestion" titre="dicrim:titre_dicrim" parent="menu_edition" icone="images/dicrim-16.png" action="dicrim_gestion" />
 </paquet>

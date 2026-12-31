@@ -9,105 +9,7 @@
 	<meta name="description" content="Document d'Information Communal sur les RIsques Majeurs de notre commune.">
 	[(#REM) Inclusion des CSS du site ]
 	[<link rel="stylesheet" href="(#CHEMIN{css/perso.css})" type="text/css" />]
-	<INCLURE{fond=inclure/head}>
-</head>
-<body>
-	[(#REM) En-tête du site ]
-	<INCLURE{fond=inclure/header}>
-
-<div class="dicrim-complet">
-	<header class="dicrim-header">
-		<h1>Document d'Information Communal sur les RIsques Majeurs (DICRIM)</h1>
-		<p class="dicrim-intro">Ce document présente les risques majeurs auxquels notre commune peut être exposée et les mesures prises pour assurer la sécurité de la population.</p>
-	</header>
-
-	<nav class="dicrim-sommaire">
-		<h2>Sommaire</h2>
-		<ol>
-			<BOUCLE_contenus_sommaire(DICRIM_CONTENUS){statut=publie}{par ordre}>
-			<li><a href="#contenu-[(#ID_DICRIM_CONTENU)]">[(#TITRE)]</a></li>
-			</BOUCLE_contenus_sommaire>
-			
-			<B_risques_sommaire>
-			<li>Les risques majeurs
-				<ol>
-					<BOUCLE_risques_sommaire(DICRIM_RISQUES){statut=publie}{par ordre}>
-					<li><a href="#risque-[(#ID_DICRIM_RISQUE)]">[(#TITRE)]</a></li>
-					</BOUCLE_risques_sommaire>
-				</ol>
-			</li>
-			</B_risques_sommaire>
-		</ol>
-	</nav>
-
-	<main class="dicrim-contenu">
-		<B_contenus>
-		<BOUCLE_contenus(DICRIM_CONTENUS){statut=publie}{par ordre}>
-		<section class="dicrim-section dicrim-contenu-[(#TYPE_CONTENU)]" id="contenu-[(#ID_DICRIM_CONTENU)]">
-			<h2>[(#TITRE)]</h2>
-			<div class="contenu">
-				[(#CONTENU|propre)]
-			</div>
-		</section>
-		</BOUCLE_contenus>
-		</B_contenus>
-
-		<B_risques>
-		<section class="dicrim-section dicrim-risques">
-			<h2>Les risques majeurs sur notre commune</h2>
-			
-			<BOUCLE_risques(DICRIM_RISQUES){statut=publie}{par ordre}>
-			<article class="dicrim-risque dicrim-risque-[(#TYPE_RISQUE)]" id="risque-[(#ID_DICRIM_RISQUE)]">
-				<header class="risque-header">
-					<h3>[(#TITRE)]</h3>
-					[<p class="risque-descriptif">(#DESCRIPTIF|propre)</p>]
-					[<p class="risque-type"><strong>Type :</strong> (#TYPE_RISQUE|dicrim_libelle_type_risque)</p>]
-				</header>
-
-				<div class="risque-contenu">
-					[<div class="risque-identification">
-						<h4>Identification du risque</h4>
-						(#IDENTIFICATION|propre)
-					</div>]
-
-					[<div class="risque-consequences">
-						<h4>Conséquences possibles</h4>
-						(#CONSEQUENCES|propre)
-					</div>]
-
-					[<div class="risque-mesures">
-						<h4>Mesures de prévention prises</h4>
-						(#MESURES_PRISES|propre)
-					</div>]
-
-					[<div class="risque-alerte">
-						<h4>Comment serez-vous alerté ?</h4>
-						(#ALERTE|propre)
-					</div>]
-
-					[<div class="risque-consignes">
-						<h4>Consignes de sécurité</h4>
-						(#CONSIGNES_SECURITE|propre)
-					</div>]
-				</div>
-			</article>
-			</BOUCLE_risques>
-		</section>
-		</B_risques>
-	</main>
-
-	<footer class="dicrim-footer">
-		<p>Document établi le [(#DATE|affdate_jourcourt)]</p>
-		<p><a href="[(#URL_PAGE{spipdf}|parametre_url{spipdf,dicrim-pdf})]" class="dicrim-pdf-link">Télécharger en PDF</a></p>
-	</footer>
-</div>
-
-[(#REM) Pied de page ]
-<INCLURE{fond=inclure/footer}>
-
-</body>
-</html>
-
+	<INCLURE{fond=inclure/dicrim-head}>
 <style>
 .dicrim-complet {
 	max-width: 1200px;
@@ -225,3 +127,100 @@
 	}
 }
 </style>
+</head>
+<body>
+	[(#REM) En-tête du site ]
+	<INCLURE{fond=inclure/dicrim-header}>
+
+<div class="dicrim-complet">
+	<header class="dicrim-header">
+		<h1>Document d'Information Communal sur les RIsques Majeurs (DICRIM)</h1>
+		<p class="dicrim-intro">Ce document présente les risques majeurs auxquels notre commune peut être exposée et les mesures prises pour assurer la sécurité de la population.</p>
+	</header>
+
+	<nav class="dicrim-sommaire">
+		<h2>Sommaire</h2>
+		<ol>
+			<BOUCLE_contenus_sommaire(DICRIM_CONTENUS){statut=publie}{par ordre}>
+			<li><a href="#contenu-[(#ID_DICRIM_CONTENU)]">[(#TITRE)]</a></li>
+			</BOUCLE_contenus_sommaire>
+			
+			<B_risques_sommaire>
+			<li>Les risques majeurs
+				<ol>
+					<BOUCLE_risques_sommaire(DICRIM_RISQUES){statut=publie}{par ordre}>
+					<li><a href="#risque-[(#ID_DICRIM_RISQUE)]">[(#TITRE)]</a></li>
+					</BOUCLE_risques_sommaire>
+				</ol>
+			</li>
+			</B_risques_sommaire>
+		</ol>
+	</nav>
+
+	<main class="dicrim-contenu">
+		<B_contenus>
+		<BOUCLE_contenus(DICRIM_CONTENUS){statut=publie}{par ordre}>
+		<section class="dicrim-section dicrim-contenu-[(#TYPE_CONTENU)]" id="contenu-[(#ID_DICRIM_CONTENU)]">
+			<h2>[(#TITRE)]</h2>
+			<div class="contenu">
+				[(#CONTENU|propre)]
+			</div>
+		</section>
+		</BOUCLE_contenus>
+		</B_contenus>
+
+		<B_risques>
+		<section class="dicrim-section dicrim-risques">
+			<h2>Les risques majeurs sur notre commune</h2>
+			
+			<BOUCLE_risques(DICRIM_RISQUES){statut=publie}{par ordre}>
+			<article class="dicrim-risque dicrim-risque-[(#TYPE_RISQUE)]" id="risque-[(#ID_DICRIM_RISQUE)]">
+				<header class="risque-header">
+					<h3>[(#TITRE)]</h3>
+					[<div class="risque-descriptif">(#DESCRIPTIF)</div>]
+					[<p class="risque-type"><strong>Type :</strong> (#TYPE_RISQUE|dicrim_libelle_type_risque)</p>]
+				</header>
+
+				<div class="risque-contenu">
+					[<div class="risque-identification">
+						<h4>Identification du risque</h4>
+						(#IDENTIFICATION|propre)
+					</div>]
+
+					[<div class="risque-consequences">
+						<h4>Conséquences possibles</h4>
+						(#CONSEQUENCES|propre)
+					</div>]
+
+					[<div class="risque-mesures">
+						<h4>Mesures de prévention prises</h4>
+						(#MESURES_PRISES|propre)
+					</div>]
+
+					[<div class="risque-alerte">
+						<h4>Comment serez-vous alerté ?</h4>
+						(#ALERTE|propre)
+					</div>]
+
+					[<div class="risque-consignes">
+						<h4>Consignes de sécurité</h4>
+						(#CONSIGNES_SECURITE|propre)
+					</div>]
+				</div>
+			</article>
+			</BOUCLE_risques>
+		</section>
+		</B_risques>
+	</main>
+
+	<footer class="dicrim-footer">
+		<p>Document établi le [(#DATE|affdate_jourcourt)]</p>
+		<p><a href="[(#VAL|dicrim_url_pdf|attribut_html)]" class="dicrim-pdf-link">[(#VAL|dicrim_libelle_pdf)]</a></p>
+	</footer>
+</div>
+
+[(#REM) Pied de page ]
+<INCLURE{fond=inclure/dicrim-footer}>
+
+</body>
+</html>

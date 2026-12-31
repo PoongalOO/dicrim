@@ -5,11 +5,10 @@
 	<meta charset="utf-8">
 	<title><BOUCLE_titre_contenu(DICRIM_CONTENUS){id_dicrim_contenu}{statut=publie}>[(#TITRE)] - </BOUCLE_titre_contenu>DICRIM - [(#NOM_SITE_SPIP|textebrut)]</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<INCLURE{fond=inclure/head}>
-	[(#CHEMIN{css/dicrim_public.css}|balise_css)]
+	<INCLURE{fond=inclure/dicrim-head}>
 </head>
 <body>
-	<INCLURE{fond=inclure/header}>
+	<INCLURE{fond=inclure/dicrim-header}>
 
 <BOUCLE_contenu_principal(DICRIM_CONTENUS){id_dicrim_contenu}{statut=publie}>
 <article class="dicrim-contenu-detail">
@@ -48,40 +47,26 @@
 			<ul>
 				<BOUCLE_autres_contenus(DICRIM_CONTENUS){id_dicrim_contenu != #ID_DICRIM_CONTENU}{statut=publie}{par ordre}{0,5}>
 				<li>
-					<a href="[(#URL_PAGE{dicrim_contenu}|parametre_url{id_dicrim_contenu,#ID_DICRIM_CONTENU})]">[(#TITRE)]</a>
+					<a href="[(#URL_PAGE{dicrim-contenu}|parametre_url{id_dicrim_contenu,#ID_DICRIM_CONTENU})]">[(#TITRE)]</a>
 				</li>
 				</BOUCLE_autres_contenus>
 			</ul>
 		</div>
 		</B_autres_contenus>
 	</aside>
+	<INCLURE{fond=inclure/dicrim-navigation}{type=contenu}{id=#ID_DICRIM_CONTENU}>
 </article>
 </BOUCLE_contenu_principal>
-
-<//B_contenu_principal>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-	<meta charset="utf-8">
-	<title>Contenu non trouvé - DICRIM - [(#NOM_SITE_SPIP|textebrut)]</title>
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<INCLURE{fond=inclure/head}>
-	[(#CHEMIN{css/dicrim_public.css}|balise_css)]
-</head>
-<body>
-	<INCLURE{fond=inclure/header}>
-	
+<?php http_response_code(404); ?>
 <div class="dicrim-not-found">
 	<h1>Contenu non trouvé</h1>
 	<p>Le contenu demandé n'existe pas ou n'est pas publié.</p>
 	<a href="[(#URL_PAGE{dicrim})]">← Retour au DICRIM</a>
 </div>
+<//B_contenu_principal>
 
-<INCLURE{fond=inclure/footer}>
-</body>
-</html>
-<//contenu_principal>
+[(#REM) Pied de page ]
+<INCLURE{fond=inclure/dicrim-footer}>
 
-<INCLURE{fond=inclure/footer}>
 </body>
 </html>

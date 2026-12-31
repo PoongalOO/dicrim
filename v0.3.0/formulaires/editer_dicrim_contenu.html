@@ -2,8 +2,8 @@
 	[<p class="reponse_formulaire reponse_formulaire_ok">(#ENV*{message_ok})</p>]
 	[<p class="reponse_formulaire reponse_formulaire_erreur">(#ENV*{message_erreur})</p>]
 
-	[(#ENV{editable})
-	<form method='post' action='#ENV{action}'><div>
+	[(#ENV{editable}|oui)
+	<form method='post' action='#ENV{action}' enctype='multipart/form-data'><div>
 		#ACTION_FORMULAIRE{#ENV{action}}
 		<input type='hidden' name='id_dicrim_contenu' value='#ENV{id_dicrim_contenu}' />
 		<input type='hidden' name='redirect' value='#ENV{redirect}' />
@@ -46,14 +46,14 @@
 				[<span class='erreur_message'>(#ENV**{erreurs}|table_valeur{logo_contenu})</span>]
 				[(#ENV{logo_contenu}|oui)
 					<div class="logo_actuel">
-						<img src="#CHEMIN{img/dicrim/logos_contenus/#ENV{logo_contenu}}" alt="Logo actuel" />
+						<img src="[(#VAL{logo_contenu}|dicrim_image_chemin{#ENV{logo_contenu}}|timestamp)]" alt="Logo actuel" />
 						<div class="supprimer_logo">
 							<input type="checkbox" name="supprimer_logo_contenu" id="supprimer_logo_contenu" value="oui" />
 							<label for="supprimer_logo_contenu"><:dicrim:supprimer_logo:></label>
 						</div>
 					</div>
 				]
-				<input type="file" name="logo_contenu" id="logo_contenu" class="file" />
+				<input type="file" name="logo_contenu" id="logo_contenu" class="file" accept="image/jpeg,image/png,image/gif" />
 				<p class="explication"><:dicrim:aide_logo_contenu:></p>
 			</li>
 
@@ -62,14 +62,14 @@
 				[<span class='erreur_message'>(#ENV**{erreurs}|table_valeur{vignette_contenu})</span>]
 				[(#ENV{vignette_contenu}|oui)
 					<div class="vignette_actuelle">
-						<img src="#CHEMIN{img/dicrim/vignettes_contenus/#ENV{vignette_contenu}}" alt="Vignette actuelle" />
+						<img src="[(#VAL{vignette_contenu}|dicrim_image_chemin{#ENV{vignette_contenu}}|timestamp)]" alt="Vignette actuelle" />
 						<div class="supprimer_vignette">
 							<input type="checkbox" name="supprimer_vignette_contenu" id="supprimer_vignette_contenu" value="oui" />
 							<label for="supprimer_vignette_contenu"><:dicrim:supprimer_vignette:></label>
 						</div>
 					</div>
 				]
-				<input type="file" name="vignette_contenu" id="vignette_contenu" class="file" />
+				<input type="file" name="vignette_contenu" id="vignette_contenu" class="file" accept="image/jpeg,image/png,image/gif" />
 				<p class="explication"><:dicrim:aide_vignette_contenu:></p>
 			</li>
 		</ul>

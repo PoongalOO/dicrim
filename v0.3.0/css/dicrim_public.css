@@ -283,3 +283,32 @@
 		color: #555;
 	}
 }
+
+/* === Navigation page précédente / page suivante === */
+.dicrim-pagination {
+	grid-area: pagination;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 15px;
+	clear: both;
+	margin-top: 30px;
+	padding-top: 20px;
+	border-top: 1px solid #ddd;
+}
+
+.dicrim-pagination-suivante {
+	margin-left: auto;
+	text-align: right;
+}
+
+.dicrim-pagination a:focus {
+	outline: 3px solid #0984e3;
+	outline-offset: 2px;
+}
+
+@media print {
+	.dicrim-pagination {
+		display: none;
+	}
+}

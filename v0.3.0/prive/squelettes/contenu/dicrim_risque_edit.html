@@ -1,12 +1,16 @@
-[(#AUTORISER{modifier,dicrim_risque,#ENV{id_dicrim_risque}}|sinon_interdire_acces)]
+[(#ENV{id_dicrim_risque}|intval|?{#AUTORISER{modifier,dicrim_risque,#ENV{id_dicrim_risque}},#AUTORISER{creer,dicrim_risque}}|sinon_interdire_acces)]
 
 <h1 class="grostitre">
-	<BOUCLE_titre_dicrim_risque(DICRIM_RISQUES){id_dicrim_risque}{statut?}>
-		[(#TITRE|sinon{<:dicrim:nouveau_risque:>})]
+	<BOUCLE_titre_dicrim_risque(DICRIM_RISQUES){id_dicrim_risque}{statut==.*}>
+		#TITRE
 	</BOUCLE_titre_dicrim_risque>
-	[<:dicrim:nouveau_risque:>]
+		<:dicrim:nouveau_risque:>
 	<//B_titre_dicrim_risque>
 </h1>
+
+[(#ENV{id_dicrim_risque}|intval|oui)
+	#FORMULAIRE_INSTITUER_OBJET{dicrim_risque,#ENV{id_dicrim_risque}}
+]
 
 <div class="ajax">
 	#FORMULAIRE_EDITER_DICRIM_RISQUE{#ENV{id_dicrim_risque,nouveau},#ENV{redirect,#URL_ECRIRE{dicrim_gestion}}}

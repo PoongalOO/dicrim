@@ -22,13 +22,11 @@
 		<tr class='[(#COMPTEUR_BOUCLE|alterner{row_odd,row_even})]'>
 			<td class='statut'>[(#STATUT|puce_statut{dicrim_risque,#ID_DICRIM_RISQUE})]</td>
 			<td class='ordre'>#ORDRE</td>
-			<td class='titre principale'><a href="[(#ID_DICRIM_RISQUE|generer_url_entite{dicrim_risque})]" title="<:info_numero_abbreviation|attribut_html:> #ID_DICRIM_RISQUE">[(#TITRE)]</a></td>
-			<td class='type_risque'>#TYPE_RISQUE</td>
+			#SET{url,''}[(#AUTORISER{modifier,dicrim_risque,#ID_DICRIM_RISQUE}|oui)#SET{url,#URL_ECRIRE{dicrim_risque_edit,id_dicrim_risque=#ID_DICRIM_RISQUE}}]
+			<td class='titre principale'>[<a href="(#GET{url})">]#TITRE[(#GET{url}|oui)</a>]</td>
+			<td class='type_risque'>[(#TYPE_RISQUE|dicrim_libelle_type_risque)]</td>
 			<td class='date'>[(#DATE|affdate_jourcourt)]</td>
-			<td class='id'>[(#AUTORISER{modifier,dicrim_risque,#ID_DICRIM_RISQUE}|?{
-				<a href="[(#ID_DICRIM_RISQUE|generer_url_entite{dicrim_risque})]">#ID_DICRIM_RISQUE</a>,
-				#ID_DICRIM_RISQUE
-			})]</td>
+			<td class='id'>#ID_DICRIM_RISQUE</td>
 		</tr>
 	</BOUCLE_liste_dicrim_risques>
 	</tbody>

@@ -6,94 +6,11 @@
 	<title><BOUCLE_titre_risque(DICRIM_RISQUES){id_dicrim_risque}{statut=publie}>[(#TITRE)] - </BOUCLE_titre_risque>DICRIM - [(#NOM_SITE_SPIP|textebrut)]</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<BOUCLE_meta_risque(DICRIM_RISQUES){id_dicrim_risque}{statut=publie}>
-	<meta name="description" content="[(#DESCRIPTIF|couper{160}|textebrut)]">
+	<meta name="description" content="[(#DESCRIPTIF|textebrut|couper{160}|attribut_html)]">
 	</BOUCLE_meta_risque>
 	[(#REM) Inclusion des CSS du site ]
 	[<link rel="stylesheet" href="(#CHEMIN{css/perso.css})" type="text/css" />]
-	<INCLURE{fond=inclure/head}>
-</head>
-<body>
-	[(#REM) En-tête du site ]
-	<INCLURE{fond=inclure/header}>
-
-<BOUCLE_risque_principal(DICRIM_RISQUES){id_dicrim_risque}{statut=publie}>
-<article class="dicrim-risque-detail">
-	<header class="risque-header">
-		<h1>[(#TITRE)]</h1>
-		[<p class="risque-descriptif">(#DESCRIPTIF|propre)</p>]
-		<div class="risque-meta">
-			[<span class="risque-type badge badge-[(#TYPE_RISQUE)]">(#TYPE_RISQUE|dicrim_libelle_type_risque)</span>]
-		</div>
-		[(#ID_DICRIM_RISQUE|dicrim_afficher_logo{risque})]
-	</header>
-
-	<nav class="risque-navigation">
-		<a href="[(#URL_PAGE{dicrim})]" class="btn-retour">← Retour au DICRIM complet</a>
-	</nav>
-
-	<main class="risque-contenu">
-		[(#ID_DICRIM_RISQUE|dicrim_afficher_vignette{risque}|inserer_attribut{style, 'float: right; margin: 0 0 15px 15px; max-width: 250px;'})]
-
-		[<section class="risque-identification">
-			<h2><i class="icon-search"></i> Identification du risque</h2>
-			<div class="contenu-section">
-				(#IDENTIFICATION|propre)
-			</div>
-		</section>]
-
-		[<section class="risque-consequences">
-			<h2><i class="icon-warning"></i> Conséquences possibles</h2>
-			<div class="contenu-section">
-				(#CONSEQUENCES|propre)
-			</div>
-		</section>]
-
-		[<section class="risque-mesures">
-			<h2><i class="icon-shield"></i> Mesures de prévention prises</h2>
-			<div class="contenu-section">
-				(#MESURES_PRISES|propre)
-			</div>
-		</section>]
-
-		[<section class="risque-alerte">
-			<h2><i class="icon-bell"></i> Comment serez-vous alerté ?</h2>
-			<div class="contenu-section alerte-info">
-				(#ALERTE|propre)
-			</div>
-		</section>]
-
-		[<section class="risque-consignes">
-			<h2><i class="icon-list"></i> Consignes de sécurité</h2>
-			<div class="contenu-section consignes-securite">
-				(#CONSIGNES_SECURITE|propre)
-			</div>
-		</section>]
-	</main>
-
-	<aside class="risque-sidebar">
-		<div class="widget risques-connexes">
-			<h3>Autres risques</h3>
-			<B_autres_risques>
-			<ul class="liste-risques">
-				<BOUCLE_autres_risques(DICRIM_RISQUES){id_dicrim_risque != #ID_DICRIM_RISQUE}{statut=publie}{par ordre}{0,5}>
-				<li><a href="[(#URL_PAGE{dicrim-risque}|parametre_url{id_dicrim_risque,#ID_DICRIM_RISQUE})]">[(#TITRE)]</a></li>
-				</BOUCLE_autres_risques>
-			</ul>
-			</B_autres_risques>
-		</div>
-
-		<div class="widget contact-urgence">
-			<h3>En cas d'urgence</h3>
-			<div class="numeros-urgence">
-				<p><strong>15</strong> - SAMU</p>
-				<p><strong>18</strong> - Pompiers</p>
-				<p><strong>17</strong> - Police/Gendarmerie</p>
-				<p><strong>112</strong> - Numéro d'urgence européen</p>
-			</div>
-		</div>
-	</aside>
-</article>
-
+	<INCLURE{fond=inclure/dicrim-head}>
 <style>
 .dicrim-risque-detail {
 	max-width: 1200px;
@@ -103,7 +20,8 @@
 	grid-template-areas: 
 		"header header"
 		"nav nav"
-		"main sidebar";
+		"main sidebar"
+		"pagination pagination";
 	grid-template-columns: 2fr 1fr;
 	gap: 30px;
 }
@@ -235,38 +153,107 @@
 			"header"
 			"nav"
 			"main"
-			"sidebar";
+			"sidebar"
+			"pagination";
 		grid-template-columns: 1fr;
 	}
 }
 </style>
-
-[(#REM) Pied de page ]
-<INCLURE{fond=inclure/footer}>
-
-</body>
-</html>
-</BOUCLE_risque_principal>
-
-<//B_risque_principal>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-	<meta charset="utf-8">
-	<title>Risque non trouvé - DICRIM - [(#NOM_SITE_SPIP|textebrut)]</title>
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<INCLURE{fond=inclure/head}>
 </head>
 <body>
-	<INCLURE{fond=inclure/header}>
-	
-<div class="erreur-404">
+	[(#REM) En-tête du site ]
+	<INCLURE{fond=inclure/dicrim-header}>
+
+<BOUCLE_risque_principal(DICRIM_RISQUES){id_dicrim_risque}{statut=publie}>
+<article class="dicrim-risque-detail">
+	<header class="risque-header">
+		<h1>[(#TITRE)]</h1>
+		[<div class="risque-descriptif">(#DESCRIPTIF)</div>]
+		<div class="risque-meta">
+			[<span class="risque-type badge badge-[(#TYPE_RISQUE)]">(#TYPE_RISQUE|dicrim_libelle_type_risque)</span>]
+		</div>
+		[(#ID_DICRIM_RISQUE|dicrim_afficher_logo{risque})]
+	</header>
+
+	<nav class="risque-navigation">
+		<a href="[(#URL_PAGE{dicrim})]" class="btn-retour">← Retour au DICRIM complet</a>
+	</nav>
+
+	<main class="risque-contenu">
+		[(#ID_DICRIM_RISQUE|dicrim_afficher_vignette{risque}|inserer_attribut{style, 'float: right; margin: 0 0 15px 15px; max-width: 250px;'})]
+
+		[<section class="risque-identification">
+			<h2><i class="icon-search"></i> Identification du risque</h2>
+			<div class="contenu-section">
+				(#IDENTIFICATION|propre)
+			</div>
+		</section>]
+
+		[<section class="risque-consequences">
+			<h2><i class="icon-warning"></i> Conséquences possibles</h2>
+			<div class="contenu-section">
+				(#CONSEQUENCES|propre)
+			</div>
+		</section>]
+
+		[<section class="risque-mesures">
+			<h2><i class="icon-shield"></i> Mesures de prévention prises</h2>
+			<div class="contenu-section">
+				(#MESURES_PRISES|propre)
+			</div>
+		</section>]
+
+		[<section class="risque-alerte">
+			<h2><i class="icon-bell"></i> Comment serez-vous alerté ?</h2>
+			<div class="contenu-section alerte-info">
+				(#ALERTE|propre)
+			</div>
+		</section>]
+
+		[<section class="risque-consignes">
+			<h2><i class="icon-list"></i> Consignes de sécurité</h2>
+			<div class="contenu-section consignes-securite">
+				(#CONSIGNES_SECURITE|propre)
+			</div>
+		</section>]
+	</main>
+
+	<aside class="risque-sidebar">
+		<div class="widget risques-connexes">
+			<h3>Autres risques</h3>
+			<B_autres_risques>
+			<ul class="liste-risques">
+				<BOUCLE_autres_risques(DICRIM_RISQUES){id_dicrim_risque != #ID_DICRIM_RISQUE}{statut=publie}{par ordre}{0,5}>
+				<li><a href="[(#URL_PAGE{dicrim-risque}|parametre_url{id_dicrim_risque,#ID_DICRIM_RISQUE})]">[(#TITRE)]</a></li>
+				</BOUCLE_autres_risques>
+			</ul>
+			</B_autres_risques>
+		</div>
+
+		<div class="widget contact-urgence">
+			<h3>En cas d'urgence</h3>
+			<div class="numeros-urgence">
+				<p><strong>15</strong> - SAMU</p>
+				<p><strong>18</strong> - Pompiers</p>
+				<p><strong>17</strong> - Police/Gendarmerie</p>
+				<p><strong>112</strong> - Numéro d'urgence européen</p>
+			</div>
+		</div>
+	</aside>
+	<INCLURE{fond=inclure/dicrim-navigation}{type=risque}{id=#ID_DICRIM_RISQUE}>
+</article>
+
+</BOUCLE_risque_principal>
+<?php http_response_code(404); ?>
+<div class="dicrim-not-found">
 	<h1>Risque non trouvé</h1>
 	<p>Le risque demandé n'existe pas ou n'est pas publié.</p>
-	<a href="[(#URL_PAGE{dicrim})]" class="btn-retour">← Retour au DICRIM</a>
+	<a href="[(#URL_PAGE{dicrim})]">← Retour au DICRIM</a>
 </div>
+<//B_risque_principal>
 
-<INCLURE{fond=inclure/footer}>
+[(#REM) Pied de page ]
+<INCLURE{fond=inclure/dicrim-footer}>
+
 </body>
 </html>
-<//risque_principal>

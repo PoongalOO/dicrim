@@ -1,0 +1,8 @@
+[(#REM) Navigation page précédente / page suivante, comme dans un livre.
+  Paramètres : type (risque ou contenu) et id ]
+#SET{precedente,#ENV{type}|dicrim_page_voisine{#ENV{id},-1}}
+#SET{suivante,#ENV{type}|dicrim_page_voisine{#ENV{id},1}}
+<nav class="dicrim-pagination" aria-label="<:dicrim:navigation_document|attribut_html:>">
+	[<a class="dicrim-pagination-precedente" rel="prev" href="(#GET{precedente/url})"><span aria-hidden="true">←</span> <:dicrim:page_precedente:> : #GET{precedente/titre}</a>]
+	[<a class="dicrim-pagination-suivante" rel="next" href="(#GET{suivante/url})"><:dicrim:page_suivante:> : #GET{suivante/titre} <span aria-hidden="true">&nbsp;→</span></a>]
+</nav>

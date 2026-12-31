@@ -1,6 +1,6 @@
 [(#REM) Widget DICRIM à inclure dans d'autres squelettes ]
 
-<div class="dicrim-widget">
+<div class="dicrim-widget[ (#ENV{classe}|attribut_html)]">
 	<header class="widget-header">
 		<h3>DICRIM - Risques majeurs</h3>
 		<p>Informez-vous sur les risques de votre commune</p>
@@ -8,19 +8,15 @@
 
 	<div class="widget-content">
 		<div class="dicrim-stats">
-			<B_stats_risques>
-			<BOUCLE_stats_risques(DICRIM_RISQUES){statut=publie}> </BOUCLE_stats_risques>
 			<div class="stat-item">
-				<span class="stat-nombre">[(#TOTAL_BOUCLE)]</span>
+				<BOUCLE_stats_risques(DICRIM_RISQUES){statut=publie}> </BOUCLE_stats_risques><span class="stat-nombre">#TOTAL_BOUCLE</span></B_stats_risques><span class="stat-nombre">0</span><//B_stats_risques>
 				<span class="stat-label">Risque(s) identifié(s)</span>
 			</div>
-			<BOUCLE_stats_contenus(DICRIM_CONTENUS){statut=publie}> </BOUCLE_stats_contenus>
 			<div class="stat-item">
-				<span class="stat-nombre">[(#TOTAL_BOUCLE)]</span>
+				<BOUCLE_stats_contenus(DICRIM_CONTENUS){statut=publie}> </BOUCLE_stats_contenus><span class="stat-nombre">#TOTAL_BOUCLE</span></B_stats_contenus><span class="stat-nombre">0</span><//B_stats_contenus>
 				<span class="stat-label">Page(s) d'info</span>
 			</div>
 		</div>
-		</B_stats_risques>
 
 		<B_risques_resume>
 		<div class="risques-resume">
@@ -28,7 +24,7 @@
 			<ul class="liste-risques-widget">
 				<BOUCLE_risques_resume(DICRIM_RISQUES){statut=publie}{par ordre}{0,3}>
 				<li class="risque-item risque-[(#TYPE_RISQUE)]">
-					<a href="[(#URL_PAGE{dicrim_risque}|parametre_url{id_dicrim_risque,#ID_DICRIM_RISQUE})]">
+					<a href="[(#URL_PAGE{dicrim-risque}|parametre_url{id_dicrim_risque,#ID_DICRIM_RISQUE})]">
 						<span class="risque-titre">[(#TITRE)]</span>
 						<span class="risque-type">[(#TYPE_RISQUE|dicrim_libelle_type_risque)]</span>
 					</a>

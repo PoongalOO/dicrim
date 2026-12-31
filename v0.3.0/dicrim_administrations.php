@@ -10,14 +10,19 @@ include_spip('inc/meta');
 function dicrim_upgrade($nom_meta_base_version, $version_cible) {
 	$maj = array();
 	
-	// Version 1.0.0 : création des tables
+	// Première installation : SPIP n'exécute que cette étape
 	$maj['create'] = array(
 		array('maj_tables', array('spip_dicrim_risques', 'spip_dicrim_contenus')),
-	);
-	
-	$maj['1.0.0'] = array(
-		array('maj_tables', array('spip_dicrim_risques', 'spip_dicrim_contenus')),
 		array('dicrim_installer_contenus_defaut')
+	);
+
+	$maj['1.0.0'] = array(
+		array('maj_tables', array('spip_dicrim_risques', 'spip_dicrim_contenus'))
+	);
+
+	// 1.1.0 : les images passent du dossier du plugin à IMG/dicrim/
+	$maj['1.1.0'] = array(
+		array('dicrim_migrer_images')
 	);
 
 	include_spip('base/upgrade');
@@ -25,37 +30,63 @@ function dicrim_upgrade($nom_meta_base_version, $version_cible) {
 }
 
 function dicrim_vider_tables($nom_meta_base_version) {
-	// Suppression des données persistantes avant de supprimer les tables
-	sql_delete('spip_dicrim_risques');
-	sql_delete('spip_dicrim_contenus');
-
-	// Suppression des tables
 	sql_drop_table('spip_dicrim_risques');
 	sql_drop_table('spip_dicrim_contenus');
 
-	// Suppression des fichiers uploadés (logos et vignettes)
-	$dirs = array(
-		_DIR_PLUGIN_DICRIM . 'img/dicrim/logos_risques/',
-		_DIR_PLUGIN_DICRIM . 'img/dicrim/logos_contenus/',
-		_DIR_PLUGIN_DICRIM . 'img/dicrim/vignettes_risques/',
-		_DIR_PLUGIN_DICRIM . 'img/dicrim/vignettes_contenus/',
-	);
-	foreach ($dirs as $dir) {
-		if (is_dir($dir)) {
-			foreach (glob($dir . '*') as $fichier) {
-				if (is_file($fichier)) {
-					supprimer_fichier($fichier);
-				}
+	// Suppression des logos et vignettes
+	include_spip('inc/dicrim_images');
+	$base = _DIR_IMG . 'dicrim/';
+	foreach (dicrim_images_dossiers() as $dossier) {
+		foreach ((array) glob($base . $dossier . '/*') as $fichier) {
+			if (is_file($fichier)) {
+				@unlink($fichier);
 			}
-			@rmdir($dir);
 		}
+		@unlink($base . $dossier . '/.ok');
+		@rmdir($base . $dossier);
 	}
-	$dir_dicrim = _DIR_PLUGIN_DICRIM . 'img/dicrim/';
-	if (is_dir($dir_dicrim) && count(glob($dir_dicrim . '*')) === 0) {
-		@rmdir($dir_dicrim);
-	}
+	@unlink($base . '.ok');
+	@rmdir($base);
 
 	effacer_meta($nom_meta_base_version);
+}
+
+/**
+ * Copier dans IMG/dicrim/ les images des versions antérieures à la 0.3.0
+ *
+ * On cherche dans le dossier du plugin, puis dans les dossiers voisins : selon
+ * la méthode de mise à jour, l'ancienne version peut être restée à côté.
+ * Les fichiers d'origine sont conservés.
+ */
+function dicrim_migrer_images() {
+	include_spip('inc/dicrim_images');
+
+	$voisins = (array) glob(dirname(_DIR_PLUGIN_DICRIM) . '/*/img/dicrim', GLOB_ONLYDIR);
+	usort($voisins, function ($a, $b) {
+		return filemtime($b) - filemtime($a);
+	});
+	$sources = array_merge(array(_DIR_PLUGIN_DICRIM . 'img/dicrim'), $voisins);
+
+	foreach (dicrim_images_dossiers() as $champ => $sous_dossier) {
+		$table = (strpos($champ, 'risque') !== false) ? 'spip_dicrim_risques' : 'spip_dicrim_contenus';
+		foreach (sql_allfetsel($champ, $table, $champ . "!=''") as $ligne) {
+			$nom = basename($ligne[$champ]);
+			$dossier = dicrim_image_dossier($champ);
+			if (!$dossier || is_file($dossier . $nom)) {
+				continue;
+			}
+			$copie = false;
+			foreach ($sources as $source) {
+				$origine = $source . '/' . $sous_dossier . '/' . $nom;
+				if (is_file($origine) && ($copie = @copy($origine, $dossier . $nom))) {
+					break;
+				}
+			}
+			if (!$copie) {
+				spip_log("Migration : image $sous_dossier/$nom introuvable", 'dicrim');
+			}
+		}
+	}
 }
 
 /**
@@ -111,4 +142,3 @@ function dicrim_installer_contenus_defaut() {
 		sql_insertq('spip_dicrim_contenus', $contenu);
 	}
 }
-?>

@@ -2,413 +2,180 @@
 if (!defined('_ECRIRE_INC_VERSION')) return;
 
 /**
- * Fonctions utiles pour le plugin DICRIM
+ * Filtres et fonctions des squelettes DICRIM
  */
 
-// Inclure les API SPIP nécessaires
 include_spip('inc/filtres');
-include_spip('inc/filtres_images_mini');
-if (!function_exists('quete_logo')) {
-    include_spip('inc/logos'); // SPIP 3.x
-} else {
-    include_spip('inc/chercher_logo'); // SPIP 4.x
-}
+include_spip('inc/dicrim_images');
 
 /**
- * Fonction pour générer les URLs des objets DICRIM
- */
-function generer_url_entite_dicrim_risque($id_dicrim_risque, $args='', $ancre='') {
-	return generer_url_ecrire('dicrim_risque_edit', "id_dicrim_risque=$id_dicrim_risque");
-}
-
-function generer_url_entite_dicrim_contenu($id_dicrim_contenu, $args='', $ancre='') {
-	return generer_url_ecrire('dicrim_contenu_edit', "id_dicrim_contenu=$id_dicrim_contenu");
-}
-
-/**
- * Critères pour les boucles DICRIM
- */
-function critere_dicrim_ordre_dist($idb, &$boucles, $crit) {
-	$boucle = &$boucles[$idb];
-	$boucle->modificateur['par'][] = 'ordre';
-}
-
-/**
- * Filtre pour récupérer tous les contenus du DICRIM dans l'ordre
- */
-function filtre_dicrim_contenus_ordonnes($statut = 'publie') {
-	$contenus = array();
-	
-	// Récupérer les contenus fixes
-	$res_contenus = sql_select('*', 'spip_dicrim_contenus', "statut=" . sql_quote($statut), '', 'ordre ASC');
-	while ($contenu = sql_fetch($res_contenus)) {
-		$contenus[] = array(
-			'type' => 'contenu',
-			'data' => $contenu
-		);
-	}
-	
-	// Récupérer les risques
-	$res_risques = sql_select('*', 'spip_dicrim_risques', "statut=" . sql_quote($statut), '', 'ordre ASC');
-	while ($risque = sql_fetch($res_risques)) {
-		$contenus[] = array(
-			'type' => 'risque',
-			'data' => $risque
-		);
-	}
-	
-	// Trier par ordre global
-	usort($contenus, function($a, $b) {
-		$ordre_a = isset($a['data']['ordre']) ? intval($a['data']['ordre']) : 999;
-		$ordre_b = isset($b['data']['ordre']) ? intval($b['data']['ordre']) : 999;
-		return $ordre_a - $ordre_b;
-	});
-	
-	return $contenus;
-}
-
-/**
- * Filtre pour convertir le type de risque en libellé
+ * Libellé d'un type de risque
  */
 function filtre_dicrim_libelle_type_risque($type) {
 	$libelles = array(
 		'naturel' => _T('dicrim:risque_naturel'),
-		'technologique' => _T('dicrim:risque_technologique'), 
+		'technologique' => _T('dicrim:risque_technologique'),
 		'transport' => _T('dicrim:risque_transport'),
 		'sanitaire' => _T('dicrim:risque_sanitaire')
 	);
-	
+
 	return isset($libelles[$type]) ? $libelles[$type] : $type;
 }
 
 /**
- * Filtre pour convertir le type de contenu en libellé
+ * Libellé d'un type de contenu
  */
 function filtre_dicrim_libelle_type_contenu($type) {
 	$libelles = array(
 		'sommaire' => _T('dicrim:sommaire'),
 		'edito_maire' => _T('dicrim:edito_maire'),
 		'quest_ce_dicrim' => _T('dicrim:quest_ce_dicrim'),
-		'quest_ce_risque_majeur' => _T('dicrim:quest_ce_risque_majeur'),
-		'autre' => 'Autre contenu'
+		'quest_ce_risque_majeur' => _T('dicrim:quest_ce_risque_majeur')
 	);
-	
-	return isset($libelles[$type]) ? $libelles[$type] : ucfirst($type);
+
+	return isset($libelles[$type]) ? $libelles[$type] : ucfirst((string) $type);
 }
 
 /**
- * Filtre pour récupérer tous les contenus et risques dans l'ordre
+ * URL publique d'un risque
  */
-function filtre_dicrim_contenu_complet($statut = 'publie') {
-	$elements = array();
-	
-	// Récupérer les contenus fixes
-	$res_contenus = sql_select('*, "contenu" as type_element', 'spip_dicrim_contenus', 
-		"statut=" . sql_quote($statut), '', 'ordre ASC');
-	while ($contenu = sql_fetch($res_contenus)) {
-		$elements[] = $contenu;
-	}
-	
-	// Récupérer les risques
-	$res_risques = sql_select('*, "risque" as type_element', 'spip_dicrim_risques', 
-		"statut=" . sql_quote($statut), '', 'ordre ASC');
-	while ($risque = sql_fetch($res_risques)) {
-		$elements[] = $risque;
-	}
-	
-	// Trier par ordre
-	usort($elements, function($a, $b) {
-		return intval($a['ordre']) - intval($b['ordre']);
-	});
-	
-	return $elements;
+function generer_url_dicrim_risque($id_risque, $args = '', $ancre = '') {
+	return dicrim_url_fiche('risque', $id_risque, $args, $ancre);
 }
 
 /**
- * Génération d'URLs pour les objets DICRIM
+ * URL publique d'un contenu
  */
-function generer_url_dicrim_risque($id_risque, $args='', $ancre='') {
-	return generer_url_page('dicrim_risque', "id_dicrim_risque=$id_risque", false, $ancre);
+function generer_url_dicrim_contenu($id_contenu, $args = '', $ancre = '') {
+	return dicrim_url_fiche('contenu', $id_contenu, $args, $ancre);
 }
 
-function generer_url_dicrim_contenu($id_contenu, $args='', $ancre='') {
-	return generer_url_page('dicrim_contenu', "id_dicrim_contenu=$id_contenu", false, $ancre);
+function dicrim_url_fiche($type, $id, $args = '', $ancre = '') {
+	$url = generer_url_public('dicrim-' . $type, 'id_dicrim_' . $type . '=' . intval($id) . ($args ? '&' . $args : ''), true);
+
+	return $ancre ? $url . '#' . $ancre : $url;
 }
 
 /**
- * Balise pour intégrer un widget DICRIM dans les squelettes
+ * Le PDF peut-il être généré ? Il faut le plugin SpiPDF.
  */
-function balise_DICRIM_WIDGET($p) {
-	return calculer_balise_dynamique($p, 'DICRIM_WIDGET', array());
-}
-
-function balise_DICRIM_WIDGET_dyn($type='resume') {
-	$html = '';
-	
-	if ($type == 'resume') {
-		$nb_risques = sql_countsel('spip_dicrim_risques', 'statut="publie"');
-		$nb_contenus = sql_countsel('spip_dicrim_contenus', 'statut="publie"');
-		
-		$html = '<div class="dicrim-widget-resume">';
-		$html .= '<h3>DICRIM de notre commune</h3>';
-		$html .= '<p>' . $nb_risques . ' risque(s) majeur(s) identifié(s)</p>';
-		$html .= '<p>' . $nb_contenus . ' page(s) d\'information</p>';
-		$html .= '<a href="' . generer_url_page('dicrim') . '" class="btn-dicrim">Consulter le DICRIM</a>';
-		$html .= '</div>';
-	}
-	
-	return $html;
+function dicrim_pdf_disponible() {
+	return (bool) test_plugin_actif('spipdf');
 }
 
 /**
- * Filtre pour récupérer l'URL d'un logo de risque
+ * URL du PDF, ou de la version imprimable si SpiPDF n'est pas actif
  */
-function filtre_dicrim_url_logo_risque($id_risque) {
-	if (!$id_risque) return '';
-	
-	$risque = sql_fetsel('logo_risque', 'spip_dicrim_risques', 'id_dicrim_risque=' . intval($id_risque));
-	if ($risque && $risque['logo_risque']) {
-		return find_in_path('img/dicrim/logos_risques/' . $risque['logo_risque']);
-	}
-	
-	return '';
+function dicrim_url_pdf() {
+	return dicrim_pdf_disponible()
+		? generer_url_public('spipdf', 'spipdf=dicrim-pdf&nom_fichier=dicrim', true)
+		: generer_url_public('dicrim-pdf', '', true);
 }
 
 /**
- * Filtre pour récupérer l'URL d'une vignette de risque
+ * Libellé du lien vers le PDF ou la version imprimable
  */
-function filtre_dicrim_url_vignette_risque($id_risque) {
-	if (!$id_risque) return '';
-	
-	$risque = sql_fetsel('vignette_risque', 'spip_dicrim_risques', 'id_dicrim_risque=' . intval($id_risque));
-	if ($risque && $risque['vignette_risque']) {
-		return find_in_path('img/dicrim/vignettes_risques/' . $risque['vignette_risque']);
-	}
-	
-	return '';
+function dicrim_libelle_pdf() {
+	return dicrim_pdf_disponible() ? _T('dicrim:telecharger_pdf') : _T('dicrim:version_imprimable');
 }
 
 /**
- * Filtre pour récupérer l'URL d'un logo de contenu
+ * Pages publiées du DICRIM dans l'ordre de lecture :
+ * les contenus fixes, puis les risques.
+ *
+ * @return array Liste de tableaux (type, id, titre)
  */
-function filtre_dicrim_url_logo_contenu($id_contenu) {
-	if (!$id_contenu) return '';
-	
-	$contenu = sql_fetsel('logo_contenu', 'spip_dicrim_contenus', 'id_dicrim_contenu=' . intval($id_contenu));
-	if ($contenu && $contenu['logo_contenu']) {
-		return find_in_path('img/dicrim/logos_contenus/' . $contenu['logo_contenu']);
-	}
-	
-	return '';
-}
-
-/**
- * Filtre pour récupérer l'URL d'une vignette de contenu
- */
-function filtre_dicrim_url_vignette_contenu($id_contenu) {
-	if (!$id_contenu) return '';
-	
-	$contenu = sql_fetsel('vignette_contenu', 'spip_dicrim_contenus', 'id_dicrim_contenu=' . intval($id_contenu));
-	if ($contenu && $contenu['vignette_contenu']) {
-		return find_in_path('img/dicrim/vignettes_contenus/' . $contenu['vignette_contenu']);
-	}
-	
-	return '';
-}
-
-/**
- * Filtre pour insérer les images dans le contenu formaté d'un risque
- */
-function filtre_dicrim_formater_risque($risque) {
-	$html = '';
-	
-	// Insertion du logo principal si disponible
-	if (isset($risque['logo_risque']) && $risque['logo_risque']) {
-		$chemin_logo = find_in_path('img/dicrim/logos_risques/' . $risque['logo_risque']);
-		if ($chemin_logo) {
-			$html .= '<div class="dicrim-risque-logo">';
-			$html .= '<img src="' . attribut_html($chemin_logo) . '" alt="' . attribut_html($risque['titre']) . '" class="logo-risque" />';
-			$html .= '</div>';
+function dicrim_pages_ordonnees() {
+	include_spip('base/abstract_sql');
+	$pages = array();
+	foreach (array('contenu', 'risque') as $type) {
+		$cle = 'id_dicrim_' . $type;
+		$lignes = sql_allfetsel(
+			$cle . ', titre',
+			'spip_dicrim_' . $type . 's',
+			'statut=' . sql_quote('publie'),
+			'',
+			'ordre, ' . $cle
+		);
+		foreach ($lignes as $ligne) {
+			$pages[] = array('type' => $type, 'id' => intval($ligne[$cle]), 'titre' => $ligne['titre']);
 		}
 	}
 
-	if ($risque['identification']) {
-		$html .= '<h3>Identification du risque ' . htmlspecialchars($risque['titre'], ENT_QUOTES, 'UTF-8') . '</h3>';
-		$html .= '<div class="identification">' . $risque['identification'] . '</div>';
-	}
-
-	if ($risque['consequences']) {
-		$html .= '<h3>Conséquences du risque ' . htmlspecialchars($risque['titre'], ENT_QUOTES, 'UTF-8') . '</h3>';
-		$html .= '<div class="consequences">' . $risque['consequences'] . '</div>';
-	}
-
-	if ($risque['mesures_prises']) {
-		$html .= '<h3>Mesures prises</h3>';
-		$html .= '<div class="mesures">' . $risque['mesures_prises'] . '</div>';
-	}
-
-	if ($risque['alerte']) {
-		$html .= '<h3>Alerte</h3>';
-		$html .= '<div class="alerte">' . $risque['alerte'] . '</div>';
-	}
-
-	if ($risque['consignes_securite']) {
-		$html .= '<h3>Consignes de sécurité en cas de ' . htmlspecialchars($risque['titre'], ENT_QUOTES, 'UTF-8') . '</h3>';
-		$html .= '<div class="consignes">' . $risque['consignes_securite'] . '</div>';
-	}
-	
-	return $html;
+	return $pages;
 }
 
 /**
- * Filtre pour afficher les images dans un contenu
+ * Page voisine dans l'ordre de lecture
+ *
+ * @param string $type  « risque » ou « contenu »
+ * @param int $id
+ * @param int $sens  -1 pour la page précédente, 1 pour la suivante
+ * @return array Tableau (url, titre), vide s'il n'y a pas de page voisine
  */
-function filtre_dicrim_afficher_images_contenu($contenu) {
-	if (!is_array($contenu)) {
-		return $contenu;
+function dicrim_page_voisine($type, $id, $sens) {
+	include_spip('inc/texte');
+	$pages = dicrim_pages_ordonnees();
+	foreach ($pages as $rang => $page) {
+		if ($page['type'] === $type && $page['id'] === intval($id)) {
+			$cible = $rang + intval($sens);
+			if (!isset($pages[$cible])) {
+				return array();
+			}
+
+			return array(
+				'url' => dicrim_url_fiche($pages[$cible]['type'], $pages[$cible]['id']),
+				'titre' => typo($pages[$cible]['titre'])
+			);
+		}
 	}
-	
-	$html = '';
-	
-	// Insertion du logo principal si disponible
-	if (isset($contenu['logo_contenu']) && $contenu['logo_contenu']) {
-		$html .= '<div class="dicrim-contenu-logo">';
-		$html .= '<img src="' . find_in_path('img/dicrim/logos_contenus/' . $contenu['logo_contenu']) . '" alt="' . $contenu['titre'] . '" class="logo-contenu" />';
-		$html .= '</div>';
+
+	return array();
+}
+
+/**
+ * Balise <img> d'un logo ou d'une vignette, ou '' s'il n'y en a pas
+ *
+ * @param int $id
+ * @param string $type  « risque » ou « contenu »
+ * @param string $genre  « logo » ou « vignette »
+ */
+function dicrim_balise_image($id, $type, $genre, $classe, $style) {
+	$type = ($type === 'risque') ? 'risque' : 'contenu';
+	$champ = $genre . '_' . $type;
+	$fiche = sql_fetsel(array('titre', $champ), 'spip_dicrim_' . $type . 's', 'id_dicrim_' . $type . '=' . intval($id));
+	$chemin = $fiche ? dicrim_image_chemin($champ, $fiche[$champ]) : '';
+	if (!$chemin) {
+		return '';
 	}
-	
-	// Ajout du contenu texte
-	$html .= '<div class="dicrim-contenu-texte">';
-	$html .= $contenu['contenu'];
-	$html .= '</div>';
-	
-	return $html;
+
+	// La date du fichier évite de garder l'ancienne image dans le cache du navigateur
+	return '<img src="' . attribut_html($chemin . '?' . filemtime($chemin)) . '"'
+		. ' class="' . $classe . '" alt="' . attribut_html($fiche['titre']) . '" style="' . $style . '" />';
 }
 
 /**
- * Filtre pour afficher les images dans un risque
+ * Afficher le logo d'un risque ou d'un contenu
  */
-function filtre_dicrim_afficher_images_risque($risque) {
-	if (!is_array($risque)) {
-		return $risque;
-	}
-	
-	$html = filtre_dicrim_formater_risque($risque);
-	
-	// Ajout de la vignette à la fin si disponible
-	if (isset($risque['vignette_risque']) && $risque['vignette_risque']) {
-		$html .= '<div class="dicrim-risque-vignette">';
-		$html .= '<img src="' . find_in_path('img/dicrim/vignettes_risques/' . $risque['vignette_risque']) . '" alt="Vignette ' . $risque['titre'] . '" class="vignette-risque" />';
-		$html .= '</div>';
-	}
-	
-	return $html;
+function filtre_dicrim_afficher_logo($id, $type = 'risque') {
+	return dicrim_balise_image(
+		$id,
+		$type,
+		'logo',
+		'logo-dicrim-' . $type . '-custom',
+		'max-width: 200px; height: auto; border-radius: 8px; display: block; margin: 15px auto;'
+	);
 }
 
 /**
- * Fonction pour vérifier et afficher le logo (SPIP ou personnalisé)
- * Compatible avec SPIP 3.x et 4.x
+ * Afficher la vignette d'un risque ou d'un contenu
  */
-function filtre_dicrim_afficher_logo($id, $type='risque') {
-    $html = '';
-    
-    if ($type == 'risque') {
-        // Pour les risques, utiliser notre système personnalisé
-        $risque = sql_fetsel('logo_risque', 'spip_dicrim_risques', 'id_dicrim_risque=' . intval($id));
-        if ($risque && !empty($risque['logo_risque'])) {
-            $chemin = find_in_path('img/dicrim/logos_risques/' . $risque['logo_risque']);
-            if ($chemin) {
-                $html = '<img src="'.$chemin.'" class="logo-dicrim-risque-custom" alt="Logo risque" style="max-width: 200px; height: auto; border-radius: 8px; display: block; margin: 15px auto;">';
-            }
-        }
-    } else {
-        // Pour les contenus, utiliser notre système personnalisé
-        $contenu = sql_fetsel('logo_contenu', 'spip_dicrim_contenus', 'id_dicrim_contenu=' . intval($id));
-        if ($contenu && !empty($contenu['logo_contenu'])) {
-            $chemin = find_in_path('img/dicrim/logos_contenus/' . $contenu['logo_contenu']);
-            if ($chemin) {
-                $html = '<img src="'.$chemin.'" class="logo-dicrim-contenu-custom" alt="Logo contenu" style="max-width: 200px; height: auto; border-radius: 8px; display: block; margin: 15px auto;">';
-            }
-        }
-    }
-    
-    return $html;
+function filtre_dicrim_afficher_vignette($id, $type = 'risque') {
+	return dicrim_balise_image(
+		$id,
+		$type,
+		'vignette',
+		'vignette-dicrim-' . $type,
+		'max-width: 250px; height: auto; border-radius: 8px;'
+	);
 }
-
-/**
- * Fonction pour vérifier et afficher la vignette (personnalisée)
- */
-function filtre_dicrim_afficher_vignette($id, $type='risque') {
-    $html = '';
-    
-    if ($type == 'risque') {
-        $risque = sql_fetsel('vignette_risque', 'spip_dicrim_risques', 'id_dicrim_risque=' . intval($id));
-        if ($risque && !empty($risque['vignette_risque'])) {
-            $chemin = find_in_path('img/dicrim/vignettes_risques/' . $risque['vignette_risque']);
-            if ($chemin) {
-                $html = '<img src="'.$chemin.'" class="vignette-dicrim-risque" alt="Vignette risque" style="max-width: 250px; height: auto; border-radius: 8px;">';
-            }
-        }
-    } else {
-        $contenu = sql_fetsel('vignette_contenu', 'spip_dicrim_contenus', 'id_dicrim_contenu=' . intval($id));
-        if ($contenu && !empty($contenu['vignette_contenu'])) {
-            $chemin = find_in_path('img/dicrim/vignettes_contenus/' . $contenu['vignette_contenu']);
-            if ($chemin) {
-                $html = '<img src="'.$chemin.'" class="vignette-dicrim-contenu" alt="Vignette contenu" style="max-width: 250px; height: auto; border-radius: 8px;">';
-            }
-        }
-    }
-    
-    return $html;
-}
-
-/**
- * Fonction pour traiter la demande de génération PDF
- * Compatible avec le plugin SpiPDF
- */
-function dicrim_generer_pdf() {
-    // Vérifier si SpiPDF est disponible
-    if (!function_exists('spipdf_generer')) {
-        // Si SpiPDF n'est pas disponible, rediriger vers la page normale
-        include_spip('inc/headers');
-        redirige_par_entete(generer_url_public('dicrim'));
-        return;
-    }
-    
-    // Configuration pour SpiPDF
-    $options = array(
-        'format' => 'A4',
-        'orientation' => 'P', // Portrait
-        'margin_left' => 20,
-        'margin_right' => 20,
-        'margin_top' => 25,
-        'margin_bottom' => 25,
-        'margin_header' => 10,
-        'margin_footer' => 10,
-        'titre' => 'DICRIM - ' . $GLOBALS['meta']['nom_site']
-    );
-    
-    // Générer le contenu HTML
-    $contexte = array();
-    $html = recuperer_fond('dicrim-pdf', $contexte);
-    
-    // Générer le PDF
-    return spipdf_generer($html, 'dicrim-' . date('Y-m-d') . '.pdf', $options);
-}
-
-/**
- * Filtre pour nettoyer le contenu pour le PDF
- */
-function filtre_dicrim_propre_pdf($texte) {
-    // Nettoyer le texte pour le PDF
-    $texte = propre($texte);
-    
-    // Supprimer les liens JavaScript qui peuvent poser problème
-    $texte = preg_replace('/<script[^>]*>.*?<\/script>/is', '', $texte);
-    
-    // Convertir les liens relatifs en absolus si nécessaire
-    $texte = str_replace('href="spip.php', 'href="' . url_de_base() . 'spip.php', $texte);
-    
-    return $texte;
-}
-?>

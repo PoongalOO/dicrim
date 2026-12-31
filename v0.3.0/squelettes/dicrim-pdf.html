@@ -1,8 +1,4 @@
-[(#REM) Squelette PDF pour DICRIM - Compatible SpiPDF ]
-[(#ENV{pdf}|?{
-#HTTP_HEADER{Content-Type: application/pdf}
-#HTTP_HEADER{Content-Disposition: attachment; filename="dicrim.pdf"}
-})]
+[(#REM) Version imprimable du DICRIM, convertie en PDF si le plugin SpiPDF est actif ]
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -53,6 +49,9 @@
 			padding-left: 10px; 
 			margin-bottom: 15px; 
 		}
+		.descriptif {
+			font-style: italic;
+		}
 		.urgence { 
 			background: #fff5f5; 
 			border: 1px solid #d63031; 
@@ -86,7 +85,7 @@
 		<BOUCLE_risques_pdf(DICRIM_RISQUES){statut=publie}{par ordre}>
 		<div class="risque">
 			<h3>[(#TITRE)]</h3>
-			[<p><em>(#DESCRIPTIF|propre)</em></p>]
+			[<div class="descriptif">(#DESCRIPTIF)</div>]
 			
 			[<div>
 				<h4>Identification du risque</h4>

@@ -1,7 +1,7 @@
 <?php
 if (!defined('_ECRIRE_INC_VERSION')) return;
 
-$GLOBALS[$GLOBALS['idx_lang']] = array(
+$chaines = array(
 	// Titre du plugin
 	'dicrim_titre' => 'DICRIM',
 	'dicrim_description' => 'Document d\'Information Communal sur les RIsques Majeurs',
@@ -15,6 +15,7 @@ $GLOBALS[$GLOBALS['idx_lang']] = array(
 	'risques' => 'Risques',
 	'nouveau_risque' => 'Nouveau risque',
 	'modifier_risque' => 'Modifier ce risque',
+	'liste_risques' => 'Liste des risques',
 	'aucun_risque' => 'Aucun risque',
 	'un_risque' => 'Un risque',
 	'nb_risques' => '@nb@ risques',
@@ -27,6 +28,7 @@ $GLOBALS[$GLOBALS['idx_lang']] = array(
 	'contenus' => 'Contenus',
 	'nouveau_contenu' => 'Nouveau contenu',
 	'modifier_contenu' => 'Modifier ce contenu',
+	'liste_contenus' => 'Liste des contenus',
 	'aucun_contenu' => 'Aucun contenu',
 	'un_contenu' => 'Un contenu',
 	'nb_contenus' => '@nb@ contenus',
@@ -37,7 +39,6 @@ $GLOBALS[$GLOBALS['idx_lang']] = array(
 	// Champs communs
 	'titre' => 'Titre',
 	'descriptif' => 'Descriptif',
-	'contenu' => 'Contenu',
 	'ordre' => 'Ordre',
 	'statut' => 'Statut',
 	'date' => 'Date',
@@ -68,16 +69,21 @@ $GLOBALS[$GLOBALS['idx_lang']] = array(
 	// Navigation
 	'page_precedente' => 'Page précédente',
 	'page_suivante' => 'Page suivante',
+	'navigation_document' => 'Navigation dans le document',
 	'retour_sommaire' => 'Retour au sommaire',
 
 	// Actions
 	'generer_pdf' => 'Générer le PDF',
+	'telecharger_pdf' => 'Télécharger en PDF',
+	'version_imprimable' => 'Version imprimable',
 	'telecharger_dicrim' => 'Télécharger le DICRIM',
 	'consulter_dicrim' => 'Consulter le DICRIM',
 
 	// Messages
 	'dicrim_genere' => 'Le DICRIM a été généré avec succès',
 	'erreur_generation' => 'Erreur lors de la génération du DICRIM',
+	'erreur_autorisation' => 'Vous n\'avez pas le droit d\'enregistrer cette fiche',
+	'erreur_envoi_image' => 'L\'image n\'a pas pu être enregistrée',
 	'erreur_ordre_numerique' => 'L\'ordre doit être un nombre',
 	'risque_cree' => 'Le risque a été créé avec succès',
 	'risque_modifie' => 'Le risque a été modifié avec succès',
@@ -110,4 +116,10 @@ $GLOBALS[$GLOBALS['idx_lang']] = array(
 	'erreur_taille_vignette' => 'La vignette dépasse la taille maximale autorisée (1Mo)',
 	'erreur_format_vignette' => 'Format de vignette non autorisé (utilisez JPG, PNG ou GIF)'
 );
-?>
+
+// SPIP 3.2 à 4.0 lisent la variable globale, les versions suivantes la valeur renvoyée
+if (isset($GLOBALS['idx_lang'])) {
+	$GLOBALS[$GLOBALS['idx_lang']] = $chaines;
+}
+
+return $chaines;

@@ -1,36 +1,29 @@
 [(#AUTORISER{voir,dicrim_risque}|sinon_interdire_acces)]
 
 <h1 class="grostitre"><:dicrim:gestion_dicrim:></h1>
-<!-- <div class="dicrim-actions">
-	[(#URL_ECRIRE{dicrim_consulter}|icone_verticale{<:dicrim:consulter_dicrim:>,dicrim,voir,left})]
-	[(#URL_ECRIRE{dicrim_pdf}|icone_verticale{<:dicrim:generer_pdf:>,dicrim,pdf,left})]
-</div>
-
-<br><br><br><br><br> -->
 
 <div class="dicrim-contenus">
-	<h2>Liste des contenus</h2>
+	<h2><:dicrim:liste_contenus:></h2>
 	<div class="ajax">
 		#INCLURE{fond=prive/objets/liste/dicrim_contenus,env,ajax}
 	</div>
 </div>
-<div class="dicrim-actions">
+<div class="dicrim-actions clearfix">
 	[(#AUTORISER{creer,dicrim_contenu})
 		[(#URL_ECRIRE{dicrim_contenu_edit,new=oui}|icone_verticale{<:dicrim:nouveau_contenu:>,dicrim,new,right})]
 	]
-	[(#URL_ECRIRE{dicrim_consulter}|icone_verticale{<:dicrim:consulter_dicrim:>,dicrim,voir,right})]
-	[(#URL_ECRIRE{dicrim_pdf}|icone_verticale{<:dicrim:generer_pdf:>,dicrim,pdf,right})]
+	[(#URL_PAGE{dicrim}|icone_verticale{<:dicrim:consulter_dicrim:>,dicrim,voir,right})]
+	#SET{libelle_pdf,#VAL|dicrim_libelle_pdf}
+	[(#VAL|dicrim_url_pdf|icone_verticale{#GET{libelle_pdf},dicrim,pdf,right})]
 </div>
 
-<br><br><br><br><br>
-
 <div class="dicrim-risques">
-	<h2>Liste des risques</h2>
+	<h2><:dicrim:liste_risques:></h2>
 	<div class="ajax">
 		#INCLURE{fond=prive/objets/liste/dicrim_risques,env,ajax}
 	</div>
 </div>
-<div class="dicrim-actions">
+<div class="dicrim-actions clearfix">
 	[(#AUTORISER{creer,dicrim_risque})
 		[(#URL_ECRIRE{dicrim_risque_edit,new=oui}|icone_verticale{<:dicrim:nouveau_risque:>,dicrim,new,right})]
 	]
