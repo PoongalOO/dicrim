@@ -1,5 +1,12 @@
 # Journal des modifications
 
+## 0.3.1
+
+### Corrections
+- La barre d'outils (gras, liens, listes…) s'affiche dans les formulaires des risques et des contenus. Les champs de texte long occupent toute la largeur du formulaire.
+
+Après la mise à jour, videz le cache de SPIP pour que les formulaires corrigés soient pris en compte.
+
 ## 0.3.0
 
 ### À savoir avant de mettre à jour

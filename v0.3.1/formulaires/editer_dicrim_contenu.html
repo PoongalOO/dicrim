@@ -35,10 +35,10 @@
 				<p class="explication"><:dicrim:aide_ordre:></p>
 			</li>
 
-			<li class="editer editer_contenu[ (#ENV**{erreurs}|table_valeur{contenu}|oui)erreur]">
+			<li class="editer pleine_largeur editer_contenu[ (#ENV**{erreurs}|table_valeur{contenu}|oui)erreur]">
 				<label for="contenu"><:dicrim:contenu:></label>
 				[<span class='erreur_message'>(#ENV**{erreurs}|table_valeur{contenu})</span>]
-				<textarea name='contenu' id='contenu' rows='15' cols='40' class="inserer_barre inserer_previsualisation">[(#ENV{contenu})]</textarea>
+				<textarea name='contenu' id='contenu' rows='15' cols='40' class="inserer_barre_edition inserer_previsualisation">[(#ENV{contenu})]</textarea>
 			</li>
 
 			<li class="editer editer_logo_contenu[ (#ENV**{erreurs}|table_valeur{logo_contenu}|oui)erreur]">

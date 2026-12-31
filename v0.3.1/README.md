@@ -50,6 +50,8 @@ Jusqu'à la 0.2.0, les logos et vignettes étaient enregistrés dans le dossier 
 
 **Après avoir remplacé les fichiers, rechargez PHP ou attendez quelques secondes avant d'ouvrir la page des plugins.** Sinon, l'opcache de PHP peut encore exécuter l'ancien code : SPIP considère alors la mise à jour comme faite, mais les images ne sont pas copiées. Si l'hébergeur a désactivé `opcache.validate_timestamps`, attendre ne suffit pas : il faut recharger PHP.
 
+**Après toute mise à jour, videz le cache de SPIP** (« Maintenance > Vider le cache »). Sinon, SPIP peut continuer à utiliser les anciens formulaires et squelettes du plugin.
+
 Les autres changements à connaître sont dans `CHANGELOG.md`.
 
 ### PDF
